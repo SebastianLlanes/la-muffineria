@@ -3,18 +3,20 @@ import { products } from '@data/products'
 import ProductCard from '@features/products/ProductCard/ProductCard'
 import styles from './ProductGrid.module.css'
 
+const productosVisibles = products.filter(function(p) { return !p.oculto })
+
 export default function ProductGrid() {
 
   const proximamente = useMemo(function() {
-    return products.filter(function(p) { return p.proximamente })
+    return productosVisibles.filter(function(p) { return p.proximamente })
   }, [])
 
   const disponibles = useMemo(function() {
-    return products.filter(function(p) { return p.available && !p.proximamente })
+    return productosVisibles.filter(function(p) { return p.available && !p.proximamente })
   }, [])
 
   const noDisponibles = useMemo(function() {
-    return products.filter(function(p) { return !p.available && !p.proximamente })
+    return productosVisibles.filter(function(p) { return !p.available && !p.proximamente })
   }, [])
 
   return (

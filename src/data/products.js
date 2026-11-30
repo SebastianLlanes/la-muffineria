@@ -20,6 +20,7 @@
  *   tags:            string[] — etiquetas para filtros adicionales
  *   featured:        boolean  — si aparece destacado en el Hero
  *   proximamente:    boolean  — si es un teaser de lanzamiento (imagen blureada, sin precio)
+ *  *   oculto:          boolean  — si no se muestra en la web (ni disponible ni sin stock)
  *   teaserText:      string   — texto de intriga que reemplaza la descripción (solo si proximamente: true)
  * }
  */
@@ -54,6 +55,7 @@ export const products = [
     aptoDiabeticoDisponible: true,
     tags: ["remolacha", "harina-de-almendras", "chocolate-blanco", "novedad"],
     featured: true,
+    oculto: true,
   },
   {
     id: "muf-010",
@@ -67,6 +69,7 @@ export const products = [
     aptoDiabeticoDisponible: true,
     tags: ["remolacha", "harina-de-almendras", "chocolate-amargo", "novedad"],
     featured: true,
+    oculto: true,
   },
   {
     id: "muf-008",
@@ -77,7 +80,7 @@ export const products = [
     price: 2400,
     image: "/images/limon-pera-nueces.png",
     available: true,
-    aptoDiabeticoDisponible: true,
+    aptoDiabeticoDisponible: false,
     tags: ["sin-gluten", "especial-temporada", "harina-de-almendras"],
     featured: true,
   },
@@ -93,6 +96,7 @@ export const products = [
     aptoDiabeticoDisponible: false,
     tags: ["sin-gluten"],
     featured: true,
+    oculto: true,
   },
   {
     id: "muf-006",
@@ -106,6 +110,7 @@ export const products = [
     aptoDiabeticoDisponible: true,
     tags: ["sin-gluten", "almendras"],
     featured: true,
+    oculto: true,
   },
   {
     id: "muf-001",
@@ -119,6 +124,7 @@ export const products = [
     aptoDiabeticoDisponible: true,
     tags: ["sin-gluten", "harina-de-almendras", "especial-temporada"],
     featured: true,
+    oculto: true,
   },
   {
     id: "muf-002",
@@ -129,7 +135,7 @@ export const products = [
     price: 2400,
     image: "/images/lenteja-cacao-chips.png",
     available: true,
-    aptoDiabeticoDisponible: true,
+    aptoDiabeticoDisponible: false,
     tags: ["sin-gluten", "alto-proteico", "base-legumbres"],
     featured: true,
   },
@@ -142,7 +148,7 @@ export const products = [
     price: 2400,
     image: "/images/limon-arandanos.png",
     available: true,
-    aptoDiabeticoDisponible: true,
+    aptoDiabeticoDisponible: false,
     tags: ["sin-gluten", "harina-de-almendras", "especial-temporada"],
     featured: true,
   },
@@ -155,7 +161,7 @@ export const products = [
     price: 2400,
     image: "/images/naranja-chips.png",
     available: true,
-    aptoDiabeticoDisponible: true,
+    aptoDiabeticoDisponible: false,
     tags: ["sin-gluten", "harina-de-almendras", "especial-temporada"],
     featured: true,
   },
@@ -168,7 +174,7 @@ export const products = [
     price: 2400,
     image: "/images/lentejas-cacao-nueces.png",
     available: true,
-    aptoDiabeticoDisponible: true,
+    aptoDiabeticoDisponible: false,
     tags: ["sin-gluten", "alto-proteico", "base-legumbres"],
     featured: true,
   },
