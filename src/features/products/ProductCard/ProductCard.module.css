@@ -225,7 +225,9 @@
 .chipUnavailable,
 .chipSpecial,
 .chipHorneada,
-.chipNew {
+.chipNew,
+.chipFiestas,
+.chipLimite {
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
   font-family: var(--font-body);
@@ -262,6 +264,21 @@
 .chipNew {
   background-color: rgb(215, 238, 8);
   color: black;
+}
+
+.chipFiestas {
+  background-color: #a8322d;
+  color: var(--color-crema);
+  animation: horneadaPulse 2.5s ease-in-out infinite;
+}
+
+.chipLimite {
+  background-color: var(--color-crema);
+  color: var(--color-cacao-800);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chipFiestas { animation: none; }
 }
 
 /* ── Body ── */

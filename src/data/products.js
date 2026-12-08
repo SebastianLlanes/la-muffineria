@@ -22,6 +22,8 @@
  *   proximamente:    boolean  — si es un teaser de lanzamiento (imagen blureada, sin precio)
  *  *   oculto:          boolean  — si no se muestra en la web (ni disponible ni sin stock)
  *   teaserText:      string   — texto de intriga que reemplaza la descripción (solo si proximamente: true)
+  *   sizes:           string[] — tamaños disponibles (si no está, se ofrecen todos)
+ *   variantes:       {key, label}[] — versiones elegibles dentro de la misma card
  * }
  */
 
@@ -43,6 +45,26 @@ export const products = [
   //   tags: [],
   //   featured: false,
   // },
+
+    {
+    id: "muf-011",
+    name: "Muffinglés",
+    category: "especiales",
+    description:
+      "El budín inglés de las fiestas, en versión muffin grande. Harina de almendras, limón y mucho de lo bueno arriba. Edición limitada.",
+    price: 4000,
+    image: "/images/muffingles.png",
+    available: true,
+    aptoDiabeticoDisponible: true,
+    tags: ["harina-de-almendras", "edicion-fiestas"],
+    featured: true,
+    sizes: ["grande"],
+    variantes: [
+      { key: "frutos-secos", label: "Frutos secos" },
+      { key: "tradicional",  label: "Tradicional" },
+      { key: "chips",        label: "Chips" },
+    ],
+  },
   {
     id: "muf-009",
     name: "Red Velvet",

@@ -6,10 +6,12 @@ import styles from './ProductCard.module.css'
 
 export default function ProductCard({ product }) {
   const { addItem, precios } = useCart()
-  const [size, setSize]   = useState('grande')
+  const [size, setSize]   = useState(product.sizes?.[0] ?? 'grande')
+  const [variante, setVariante] = useState(product.variantes?.[0]?.key ?? null)
   const [sinAzucar, setSinAzucar] = useState(false)
   const [added, setAdded] = useState(false)
   const enHorneada = product.available
+  const esFiestas = product.tags.includes("edicion-fiestas")
 
   // ── Modo "Próximamente" — render simplificado, sin lógica de carrito ──────
   if (product.proximamente) {
@@ -76,6 +78,10 @@ const SIZE_CONFIG = {
   }
 
   const config = SIZE_CONFIG[size];
+  const sizesDisponibles = Object.entries(SIZE_CONFIG).filter(
+    ([key]) => !product.sizes || product.sizes.includes(key)
+  )
+  const varianteActual = product.variantes?.find(v => v.key === variante)
   const finalPrice =
     config.normalPrice + (sinAzucar ? config.recargoAptoDiabetico : 0);
 
@@ -84,7 +90,8 @@ const SIZE_CONFIG = {
     const surcharge = sinAzucar ? config.recargoAptoDiabetico : 0
     addItem({
       ...product,
-      id:            `${product.id}-${size}${sinAzucar ? '-sin-azucar' : ''}`,
+      id:            `${product.id}${varianteActual ? `-${varianteActual.key}` : ''}-${size}${sinAzucar ? '-sin-azucar' : ''}`,
+      name:          varianteActual ? `${product.name} · ${varianteActual.label}` : product.name,
       productId:     product.id,
       size,
       sinAzucar,
@@ -116,14 +123,20 @@ const SIZE_CONFIG = {
           {!product.available && (
             <div className={styles.chipUnavailable}>Sin stock</div>
           )}
-          {enHorneada && product.available && (
+          {enHorneada && product.available && !esFiestas && (
             <div className={styles.chipHorneada}>🔥 En esta horneada</div>
           )}
           {product.tags.includes("especial-temporada") && product.available && (
             <div className={styles.chipSpecial}>🌿 Temporada</div>
           )}
-          {product.tags.includes("novedad") && product.available && (
+          {product.tags.includes("novedad") && product.available && !esFiestas && (
             <div className={styles.chipNew}>🆕 Novedad</div>
+          )}
+            {esFiestas && product.available && (
+            <>
+            <div className={styles.chipFiestas}>🎄 Edición fiestas</div>
+            <div className={styles.chipLimite}>⏳ Hasta el 29/12</div>
+            </>
           )}
         </div>
       </div>
@@ -185,6 +198,27 @@ const SIZE_CONFIG = {
           )}
         </div>
 
+        {/* Selector de versión — solo productos con variantes */}
+        {product.variantes && (
+          <div
+            className={styles.sizeToggle}
+            role="group"
+            aria-label="Versión del muffin"
+          >
+            {product.variantes.map(v => (
+              <button
+                key={v.key}
+                type="button"
+                className={`${styles.sizeBtn} ${variante === v.key ? styles.sizeBtnActive : ""}`}
+                onClick={() => setVariante(v.key)}
+                aria-pressed={variante === v.key}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
+        )}
+
          {/* Toggle apto diabético — control propio, no un tag informativo */}
         {product.aptoDiabeticoDisponible && (
           <button
@@ -211,7 +245,7 @@ const SIZE_CONFIG = {
           role="group"
           aria-label="Tamaño del muffin"
         >
-          {Object.entries(SIZE_CONFIG).map(([key, cfg]) => (
+          {sizesDisponibles.map(([key, cfg]) => (
             <button
               key={key}
               className={`${styles.sizeBtn} ${size === key ? styles.sizeBtnActive : ""}`}
