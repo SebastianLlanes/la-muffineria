@@ -77,7 +77,7 @@ export const products = [
     aptoDiabeticoDisponible: false,
     tags: ["remolacha", "harina-de-almendras", "chocolate-blanco", "novedad"],
     featured: true,
-    oculto: false,
+    oculto: true,
   },
   {
     id: "muf-010",
@@ -132,7 +132,7 @@ export const products = [
     aptoDiabeticoDisponible: true,
     tags: ["sin-gluten", "almendras"],
     featured: true,
-    oculto: true,
+    oculto: false,
   },
   {
     id: "muf-001",
